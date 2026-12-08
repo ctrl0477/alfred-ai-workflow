@@ -1,311 +1,317 @@
 {
+  "bundleid": "com.ctrl0477.alfred-pi",
+  "iconpath": "../icon.png",
+  "log": { "level": "info", "internal": true },
   "variablesconfig": {
-    "ui_rev": {
-      "default": "0"
-    },
-    "active_chat_id": {
-      "default": ""
-    },
-    "sidebar_filter": {
-      "default": ""
-    },
-    "pending_ext_id": {
-      "default": ""
-    }
+    "default_model": { "src": "variable", "scriptenv": true },
+    "default_provider": { "src": "variable", "scriptenv": true },
+    "default_thinking_level": { "src": "variable", "scriptenv": true },
+    "auto_compaction": { "src": "variable", "scriptenv": true },
+    "context_limit_percent": { "src": "variable", "scriptenv": true },
+    "context_limit_action": { "src": "variable", "scriptenv": true },
+    "default_cwd": { "src": "variable", "scriptenv": true },
+    "max_background_sessions": { "src": "variable", "scriptenv": true },
+    "show_thinking": { "src": "variable", "scriptenv": true },
+    "show_tool_output": { "src": "variable", "scriptenv": true },
+    "pi_binary_path": { "src": "variable", "scriptenv": true },
+    "extra_pi_args": { "src": "variable", "scriptenv": true },
+    "ui_rev": { "default": "0", "scriptenv": true },
+    "active_chat_id": { "default": "", "scriptenv": true },
+    "sidebar_filter": { "default": "", "scriptenv": true },
+    "pending_ext_id": { "default": "", "scriptenv": true }
   },
   "pulse": {
     "src": "scripts/pulse.sh",
-    "interval": 0.5,
+    "interval": 1.0,
     "intervalmode": "delay",
-    "now": true
+    "now": false
   },
-  "shortcuts": [
-    {
-      "shortcut": "⌘N",
-      "action": {
-        "type": "script",
-        "src": "scripts/ui.sh",
-        "args": "new"
-      }
-    },
-    {
-      "shortcut": "⌘K",
-      "action": {
-        "type": "json",
-        "src": {
-          "update": {
-            "ids": {
-              "composer": {
-                "focus": true
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "shortcut": "⌘L",
-      "action": {
-        "type": "json",
-        "src": {
-          "update": {
-            "ids": {
-              "composer": {
-                "focus": true
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "shortcut": "⌘F",
-      "action": {
-        "type": "json",
-        "src": {
-          "update": {
-            "ids": {
-              "sidebarFilter": {
-                "focus": true
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "shortcut": "⌘.",
-      "action": {
-        "type": "script",
-        "src": "scripts/ui.sh",
-        "args": "stop"
-      }
-    },
-    {
-      "shortcut": "⌘⇧M",
-      "action": {
-        "type": "script",
-        "src": "scripts/ui.sh",
-        "args": "cycle-model"
-      }
-    },
-    {
-      "shortcut": "⌘⇧T",
-      "action": {
-        "type": "script",
-        "src": "scripts/ui.sh",
-        "args": "cycle-thinking"
-      }
-    }
-  ],
   "window": {
+    "id": "piMainWindow",
     "title": "Pi",
-    "autosave": "com.ctrl0477.alfred-pi.window",
-    "size": {
-      "width": 960,
-      "height": 660
-    },
-    "padding": 10,
+    "titlevisibility": false,
+    "titlebarappearstransparent": true,
+    "fullsizecontentview": true,
+    "blur": true,
+    "toolbar": { "type": "unified" },
+    "frameautosave": true,
+    "size": { "width": 960, "height": 660 },
     "root": {
       "type": "view",
       "layout": "border",
-      "spacing": 10,
+      "shortcuts": [
+        {
+          "shortcut": "⌘K",
+          "action": {
+            "type": "json",
+            "src": { "update": { "ids": { "composer": { "focus": true } } } }
+          }
+        },
+        {
+          "shortcut": "⌘L",
+          "action": {
+            "type": "json",
+            "src": { "update": { "ids": { "composer": { "focus": true } } } }
+          }
+        },
+        {
+          "shortcut": "⌘F",
+          "action": {
+            "type": "json",
+            "src": { "update": { "ids": { "sidebarFilter": { "focus": true } } } }
+          }
+        },
+        {
+          "shortcut": "⌘.",
+          "action": {
+            "type": "script",
+            "src": "scripts/ui.sh",
+            "args": [ "stop" ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "triggers": "launched",
+          "action": {
+            "type": "script",
+            "src": "scripts/ui.sh",
+            "args": [ "init" ]
+          }
+        }
+      ],
       "components": [
         {
-          "constraints": {
-            "region": "west",
-            "width": 236
-          },
+          "constraints": { "region": "left", "size": { "width": 252 } },
           "type": "view",
           "layout": "border",
-          "spacing": 8,
           "components": [
             {
-              "constraints": {
-                "region": "north"
-              },
+              "constraints": { "region": "top", "insets": { "top": 2 } },
               "type": "view",
               "layout": "border",
+              "padding": 8,
               "spacing": 6,
               "components": [
                 {
-                  "constraints": {
-                    "region": "centre"
-                  },
-                  "id": "sidebarFilter",
-                  "type": "textfield",
-                  "placeholder": "Filter chats…",
-                  "textinsets": {
-                    "horizontal": 6
-                  },
-                  "events": [
-                    {
-                      "triggers": "changed",
-                      "action": {
-                        "type": "script",
-                        "variables": {
-                          "sidebar_filter": "{value:sidebarFilter.text}"
-                        },
-                        "src": "scripts/ui.sh",
-                        "args": "filter"
-                      }
-                    }
-                  ]
-                },
-                {
-                  "constraints": {
-                    "region": "east"
-                  },
-                  "id": "newChatButton",
-                  "type": "button",
-                  "text": "+",
-                  "events": [
-                    {
-                      "triggers": "actioned",
-                      "action": {
-                        "type": "script",
-                        "src": "scripts/ui.sh",
-                        "args": "new"
-                      }
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "constraints": {
-                "region": "centre"
-              },
-              "id": "sidebarList",
-              "type": "dataview",
-              "cols": 1,
-              "automaticallyadjustscontentinsets": true,
-              "data": [],
-              "cell": {
-                "height": 50,
-                "root": {
+                  "constraints": { "region": "right", "position": "right" },
                   "type": "view",
-                  "layout": "border",
-                  "padding": 6,
+                  "layout": "inline",
                   "spacing": 6,
                   "components": [
                     {
-                      "constraints": {
-                        "region": "west",
-                        "width": 16
-                      },
-                      "id": "glyphLabel",
-                      "type": "label",
-                      "text": "{item:glyph}"
+                      "constraints": { "size": 30 },
+                      "id": "syncSessionsButton",
+                      "type": "button",
+                      "image": { "type": "symbol", "src": "arrow.clockwise" },
+                      "font": { "size": 14 },
+                      "bordershape": "circle",
+                      "effect": "glass",
+                      "tooltip": "Import Terminal Pi Sessions",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": {
+                            "type": "script",
+                            "src": "scripts/ui.sh",
+                            "args": [ "import" ]
+                          }
+                        }
+                      ]
                     },
                     {
-                      "constraints": {
-                        "region": "centre"
-                      },
-                      "type": "view",
-                      "layout": "inline",
-                      "direction": "vertical",
-                      "spacing": 2,
-                      "components": [
+                      "constraints": { "size": 30 },
+                      "id": "newChatButton",
+                      "type": "button",
+                      "image": { "type": "symbol", "src": "plus" },
+                      "font": { "size": 15 },
+                      "bordershape": "circle",
+                      "effect": "glass",
+                      "shortcut": "⌘N",
+                      "tooltip": "New Chat (⌘N)",
+                      "events": [
                         {
-                          "id": "titleLabel",
-                          "type": "label",
-                          "text": "{item:title}"
-                        },
-                        {
-                          "id": "subtitleLabel",
-                          "type": "label",
-                          "text": "{item:subtitle}"
+                          "triggers": "actioned",
+                          "action": {
+                            "type": "script",
+                            "src": "scripts/ui.sh",
+                            "args": [ "new" ]
+                          }
                         }
                       ]
                     }
                   ]
                 },
-                "init": {
-                  "glyphLabel.text": "{item:glyph}",
-                  "titleLabel.text": "{item:title}",
-                  "subtitleLabel.text": "{item:subtitle}"
-                },
-                "selected": {
-                  "border": "theme:accent"
-                }
-              },
-              "events": [
                 {
-                  "triggers": "actioned",
-                  "action": {
-                    "type": "script",
-                    "variables": {
-                      "selected_chat_id": "{value:sidebarList.selected.id}"
-                    },
-                    "src": "scripts/ui.sh",
-                    "args": "select"
-                  }
+                  "constraints": { "region": "bottom", "insets": { "top": 6 } },
+                  "id": "sidebarFilter",
+                  "type": "textfield",
+                  "placeholder": "Filter chats…",
+                  "textinsets": { "horizontal": 6, "vertical": 4 },
+                  "events": [
+                    {
+                      "triggers": "changed",
+                      "action": {
+                        "type": "script",
+                        "variables": { "sidebar_filter": "{value:sidebarFilter.text}" },
+                        "src": "scripts/ui.sh",
+                        "args": [ "filter", "{value:sidebarFilter.text}" ]
+                      }
+                    }
+                  ]
                 }
               ]
             },
             {
-              "constraints": {
-                "region": "south"
-              },
+              "constraints": { "region": "centre" },
               "type": "view",
-              "layout": "inline",
-              "spacing": 6,
+              "layout": "stack",
+              "padding": 8,
               "components": [
                 {
-                  "id": "importButton",
-                  "type": "button",
-                  "text": "Sync",
+                  "id": "sidebarList",
+                  "type": "dataview",
+                  "behaviour": { "selection": { "allowempty": false } },
                   "events": [
                     {
-                      "triggers": "actioned",
+                      "triggers": "changed",
                       "action": {
                         "type": "script",
                         "src": "scripts/ui.sh",
-                        "args": "import"
+                        "args": [ "select", "{value:self.selected.uid}" ]
                       }
                     }
-                  ]
-                },
-                {
-                  "id": "deleteButton",
-                  "type": "button",
-                  "text": "Delete",
-                  "events": [
-                    {
-                      "triggers": "actioned",
-                      "action": {
-                        "type": "script",
-                        "src": "scripts/ui.sh",
-                        "args": "delete"
-                      }
+                  ],
+                  "cell": {
+                    "height": 48,
+                    "init": {
+                      "chatCell.background": null,
+                      "glyphLabel.colour": "secondaryLabelColor",
+                      "titleLabel.colour": "labelColor",
+                      "subtitleLabel.colour": "secondaryLabelColor",
+                      "cellActions.hidden": true,
+                      "cellActions.constraints.size.width": 1,
+                      "cellCopyButton.contenttintcolour": "labelColor",
+                      "cellDeleteButton.contenttintcolour": "labelColor"
+                    },
+                    "selected": {
+                      "chatCell.background": "alfredSelectedResultBackgroundColor",
+                      "glyphLabel.colour": "alfredSelectedResultTextColor",
+                      "titleLabel.colour": "alfredSelectedResultTextColor",
+                      "subtitleLabel.colour": "alfredSelectedResultTextColor",
+                      "cellActions.hidden": false,
+                      "cellActions.constraints.size.width": 0,
+                      "cellCopyButton.contenttintcolour": "alfredSelectedResultTextColor",
+                      "cellDeleteButton.contenttintcolour": "alfredSelectedResultTextColor"
+                    },
+                    "root": {
+                      "id": "chatCell",
+                      "type": "view",
+                      "layout": "border",
+                      "padding": 6,
+                      "spacing": 6,
+                      "cornerradius": 6,
+                      "components": [
+                        {
+                          "constraints": { "region": "left", "size": { "width": 14 } },
+                          "id": "glyphLabel",
+                          "type": "label",
+                          "font": { "size": 11 }
+                        },
+                        {
+                          "constraints": { "region": "centre" },
+                          "type": "view",
+                          "layout": "inline",
+                          "direction": "vertical",
+                          "spacing": 1,
+                          "components": [
+                            {
+                              "id": "titleLabel",
+                              "type": "label",
+                              "font": { "size": 13, "weight": "medium" }
+                            },
+                            {
+                              "id": "subtitleLabel",
+                              "type": "label",
+                              "font": { "size": 11 }
+                            }
+                          ]
+                        },
+                        {
+                          "constraints": { "region": "right" },
+                          "id": "cellActions",
+                          "type": "view",
+                          "layout": "inline",
+                          "direction": "horizontal",
+                          "spacing": 2,
+                          "components": [
+                            {
+                              "id": "cellCopyButton",
+                              "type": "button",
+                              "bordered": false,
+                              "image": { "type": "symbol", "src": "list.clipboard" },
+                              "font": { "size": 13 },
+                              "tooltip": "Copy Last Reply",
+                              "events": [
+                                {
+                                  "triggers": "actioned",
+                                  "action": {
+                                    "type": "script",
+                                    "src": "scripts/ui.sh",
+                                    "args": [ "copy-last", "{data:uid}" ]
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "cellDeleteButton",
+                              "type": "button",
+                              "bordered": false,
+                              "image": { "type": "symbol", "src": "trash" },
+                              "font": { "size": 13 },
+                              "tooltip": "Delete Chat",
+                              "events": [
+                                {
+                                  "triggers": "actioned",
+                                  "confirm": {
+                                    "message": "Delete Chat?",
+                                    "informativetext": "This removes the chat from Alfred Pi (Pi's JSONL log in ~/.pi/agent/sessions is preserved).",
+                                    "confirmbuttontext": "Delete"
+                                  },
+                                  "action": {
+                                    "type": "script",
+                                    "src": "scripts/ui.sh",
+                                    "args": [ "delete", "{data:uid}" ]
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
                     }
-                  ]
+                  }
                 }
               ]
             }
           ]
         },
         {
-          "constraints": {
-            "region": "centre"
-          },
+          "constraints": { "region": "centre" },
           "type": "view",
           "layout": "border",
-          "spacing": 8,
+          "background": { "light": "#ffffff77", "dark": "#00000077" },
+          "padding": 16,
+          "spacing": 10,
           "components": [
             {
-              "constraints": {
-                "region": "north"
-              },
+              "constraints": { "region": "top" },
               "type": "view",
               "layout": "border",
               "spacing": 8,
               "components": [
                 {
-                  "constraints": {
-                    "region": "centre"
-                  },
+                  "constraints": { "region": "centre" },
                   "type": "view",
                   "layout": "inline",
                   "direction": "vertical",
@@ -314,19 +320,20 @@
                     {
                       "id": "chatTitle",
                       "type": "label",
-                      "text": "Pi"
+                      "text": "Pi",
+                      "font": { "size": 14, "weight": "semibold" }
                     },
                     {
                       "id": "statusLine",
                       "type": "label",
-                      "text": "Connecting…"
+                      "text": "Connecting…",
+                      "colour": "secondaryLabelColor",
+                      "font": { "size": 11 }
                     }
                   ]
                 },
                 {
-                  "constraints": {
-                    "region": "east"
-                  },
+                  "constraints": { "region": "right", "position": "right" },
                   "type": "view",
                   "layout": "inline",
                   "spacing": 4,
@@ -334,14 +341,18 @@
                     {
                       "id": "modelButton",
                       "type": "button",
-                      "text": "Model",
+                      "bordered": false,
+                      "image": { "type": "symbol", "src": "cpu" },
+                      "font": { "size": 14 },
+                      "shortcut": "⌘⇧M",
+                      "tooltip": "Cycle Model (⌘⇧M)",
                       "events": [
                         {
                           "triggers": "actioned",
                           "action": {
                             "type": "script",
                             "src": "scripts/ui.sh",
-                            "args": "cycle-model"
+                            "args": [ "cycle-model" ]
                           }
                         }
                       ]
@@ -349,14 +360,18 @@
                     {
                       "id": "thinkingButton",
                       "type": "button",
-                      "text": "Think",
+                      "bordered": false,
+                      "image": { "type": "symbol", "src": "brain" },
+                      "font": { "size": 14 },
+                      "shortcut": "⌘⇧T",
+                      "tooltip": "Cycle Reasoning Level (⌘⇧T)",
                       "events": [
                         {
                           "triggers": "actioned",
                           "action": {
                             "type": "script",
                             "src": "scripts/ui.sh",
-                            "args": "cycle-thinking"
+                            "args": [ "cycle-thinking" ]
                           }
                         }
                       ]
@@ -364,14 +379,17 @@
                     {
                       "id": "compactButton",
                       "type": "button",
-                      "text": "Compact",
+                      "bordered": false,
+                      "image": { "type": "symbol", "src": "arrow.down.right.and.arrow.up.left" },
+                      "font": { "size": 14 },
+                      "tooltip": "Compact Context (/compact)",
                       "events": [
                         {
                           "triggers": "actioned",
                           "action": {
                             "type": "script",
                             "src": "scripts/ui.sh",
-                            "args": "compact"
+                            "args": [ "compact" ]
                           }
                         }
                       ]
@@ -379,15 +397,18 @@
                     {
                       "id": "stopButton",
                       "type": "button",
-                      "text": "Stop",
-                      "enabled": false,
+                      "bordered": false,
+                      "hidden": true,
+                      "image": { "type": "symbol", "src": "stop.circle.fill" },
+                      "font": { "size": 15 },
+                      "tooltip": "Stop Generation (⌘.)",
                       "events": [
                         {
                           "triggers": "actioned",
                           "action": {
                             "type": "script",
                             "src": "scripts/ui.sh",
-                            "args": "stop"
+                            "args": [ "stop" ]
                           }
                         }
                       ]
@@ -397,58 +418,54 @@
               ]
             },
             {
-              "constraints": {
-                "region": "centre"
-              },
+              "constraints": { "region": "centre" },
               "id": "transcript",
               "type": "markdownarea",
-              "automaticallyadjustscontentinsets": true,
+              "background": null,
+              "autoadjustcontentinsets": false,
               "text": "### Pi\n\nConnecting to background daemon…"
             },
             {
-              "constraints": {
-                "region": "south"
-              },
+              "constraints": { "region": "bottom" },
               "type": "view",
               "layout": "border",
-              "spacing": 6,
+              "spacing": 8,
               "components": [
                 {
-                  "constraints": {
-                    "region": "north"
-                  },
+                  "constraints": { "region": "top" },
+                  "id": "extensionPromptBar",
                   "type": "view",
                   "layout": "border",
-                  "spacing": 6,
+                  "hidden": true,
+                  "padding": 8,
+                  "spacing": 8,
+                  "cornerradius": 8,
+                  "background": { "light": "#00000010", "dark": "#ffffff14" },
                   "components": [
                     {
-                      "constraints": {
-                        "region": "centre"
-                      },
+                      "constraints": { "region": "centre" },
                       "id": "extensionPromptLabel",
                       "type": "label",
-                      "text": ""
+                      "text": "",
+                      "font": { "size": 12 }
                     },
                     {
-                      "constraints": {
-                        "region": "east"
-                      },
+                      "constraints": { "region": "right", "position": "right" },
                       "type": "view",
                       "layout": "inline",
-                      "spacing": 4,
+                      "spacing": 6,
                       "components": [
                         {
                           "id": "extensionConfirmButton",
                           "type": "button",
                           "text": "Confirm",
-                          "enabled": false,
                           "events": [
                             {
                               "triggers": "actioned",
                               "action": {
                                 "type": "script",
                                 "src": "scripts/ui.sh",
-                                "args": "ext-confirm"
+                                "args": [ "ext-confirm" ]
                               }
                             }
                           ]
@@ -457,14 +474,13 @@
                           "id": "extensionCancelButton",
                           "type": "button",
                           "text": "Cancel",
-                          "enabled": false,
                           "events": [
                             {
                               "triggers": "actioned",
                               "action": {
                                 "type": "script",
                                 "src": "scripts/ui.sh",
-                                "args": "ext-cancel"
+                                "args": [ "ext-cancel" ]
                               }
                             }
                           ]
@@ -474,55 +490,52 @@
                   ]
                 },
                 {
-                  "constraints": {
-                    "region": "centre"
-                  },
+                  "constraints": { "region": "bottom", "size": { "height": 76 } },
                   "type": "view",
                   "layout": "border",
-                  "spacing": 6,
+                  "padding": 8,
+                  "spacing": 8,
+                  "background": { "light": "#00000012", "dark": "#ffffff14" },
+                  "cornerradius": 8,
                   "components": [
                     {
-                      "constraints": {
-                        "region": "centre"
-                      },
+                      "constraints": { "region": "centre" },
                       "id": "composer",
                       "type": "textfield",
-                      "placeholder": "Message Pi, /command, !bash, >> follow-up, or @image… (⌥↩ newline)",
-                      "textinsets": {
-                        "horizontal": 8,
-                        "vertical": 6
-                      },
+                      "placeholder": "Message Pi, /command, !bash, >> follow-up, or @image…",
+                      "multiline": true,
+                      "linebreak": "wrap",
+                      "bordered": false,
+                      "background": null,
+                      "focus": true,
+                      "focusring": false,
+                      "font": { "size": 14 },
                       "events": [
                         {
                           "triggers": "actioned",
                           "action": {
                             "type": "script",
-                            "variables": {
-                              "composer_text": "{value:composer.text}"
-                            },
                             "src": "scripts/ui.sh",
-                            "args": "send"
+                            "args": [ "send", "{value:composer.text}" ]
                           }
                         }
                       ]
                     },
                     {
-                      "constraints": {
-                        "region": "east"
-                      },
+                      "constraints": { "region": "right", "position": "bottom" },
                       "id": "sendButton",
                       "type": "button",
-                      "text": "Send",
+                      "bordered": false,
+                      "font": { "size": 18 },
+                      "image": { "type": "symbol", "src": "arrow.up.circle.fill" },
+                      "tooltip": "Send (↩)",
                       "events": [
                         {
                           "triggers": "actioned",
                           "action": {
                             "type": "script",
-                            "variables": {
-                              "composer_text": "{value:composer.text}"
-                            },
                             "src": "scripts/ui.sh",
-                            "args": "send"
+                            "args": [ "send", "{value:composer.text}" ]
                           }
                         }
                       ]

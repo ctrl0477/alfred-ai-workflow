@@ -57,8 +57,18 @@ struct ConfigAndUIBuilderTests {
         #expect(AdaptivePulse.interval(for: idle) == AdaptivePulse.idleInterval)
     }
 
-    @Test("Never clears composer during background pulse updates")
+    @Test("Never clears composer during background pulse updates and emits Alfred 6 dataview format")
     func doesNotClobberComposerDuringPulse() {
+        let chat = ChatSummary(
+            id: "c1",
+            title: "Chat 1",
+            cwdDisplay: "~/code",
+            status: .running,
+            hasUnread: false,
+            modelShort: "sonnet",
+            updatedAt: Date(),
+            isSelected: true
+        )
         let snap = UISnapshot(
             revision: 5,
             unchanged: false,
@@ -66,13 +76,19 @@ struct ConfigAndUIBuilderTests {
             activeChatTitle: "Chat 1",
             activeChatStatus: .running,
             transcriptMarkdown: "Streaming…",
+            chats: [chat],
             anyRunning: true,
             activeRunning: true
         )
         let payload = AlfredUIActionBuilder.buildUpdatePayload(snapshot: snap, clearComposer: false)
         let ids = payload["update"]?["ids"]?.objectValue
         #expect(ids?[AlfredUIComponentID.composer] == nil)
-        #expect(ids?[AlfredUIComponentID.sendButton]?["text"]?.stringValue == "Steer")
-        #expect(ids?[AlfredUIComponentID.stopButton]?["enabled"]?.boolValue == true)
+        #expect(ids?[AlfredUIComponentID.sendButton]?["image"]?["src"]?.stringValue == "arrow.turn.right.up")
+        #expect(ids?[AlfredUIComponentID.stopButton]?["hidden"]?.boolValue == false)
+        #expect(ids?[AlfredUIComponentID.extensionPromptBar]?["hidden"]?.boolValue == true)
+        let src = ids?[AlfredUIComponentID.sidebarList]?["data"]?["src"]?.arrayValue
+        #expect(src?.count == 1)
+        #expect(src?[0]["uid"]?.stringValue == "c1")
+        #expect(src?[0]["titleLabel.text"]?.stringValue == "Chat 1")
     }
 }

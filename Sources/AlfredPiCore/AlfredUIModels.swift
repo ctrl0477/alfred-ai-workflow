@@ -1,7 +1,7 @@
 import Foundation
 
 /// Well-known Alfred UI component IDs shared between `workflow/ui.alfredui/ui.json`
-/// and the Swift `AlfredUIRenderer`.
+/// and the Swift `AlfredUIActionBuilder`.
 public enum AlfredUIComponentID {
     public static let sidebarList = "sidebarList"
     public static let sidebarFilter = "sidebarFilter"
@@ -11,6 +11,7 @@ public enum AlfredUIComponentID {
     public static let composer = "composer"
     public static let sendButton = "sendButton"
     public static let stopButton = "stopButton"
+    public static let extensionPromptBar = "extensionPromptBar"
     public static let extensionPromptLabel = "extensionPromptLabel"
     public static let extensionConfirmButton = "extensionConfirmButton"
     public static let extensionCancelButton = "extensionCancelButton"
@@ -32,6 +33,16 @@ public struct SidebarCellItem: Codable, Equatable, Sendable {
         let modelPart = summary.modelShort.isEmpty ? "" : "\(summary.modelShort) · "
         self.subtitle = "\(summary.cwdDisplay) · \(modelPart)\(rel)"
         self.status = summary.status.rawValue
+    }
+
+    /// Converts to Alfred 6 `dataview` `data.src` item format (`uid` + dot-notation component bindings).
+    public var alfredDataItem: JSONValue {
+        .object([
+            "uid": .string(id),
+            "glyphLabel.text": .string(glyph),
+            "titleLabel.text": .string(title),
+            "subtitleLabel.text": .string(subtitle)
+        ])
     }
 }
 
@@ -111,57 +122,57 @@ public enum AlfredUIActionBuilder {
             ])
         ])
 
-        // Sidebar chat list (`dataview`)
+        // Sidebar chat list (`dataview` expects `{ "data": { "src": [ ... ] } }`)
         let cellItems: [JSONValue] = snapshot.chats.map { summary in
-            let cell = SidebarCellItem(summary: summary, now: now)
-            return .object([
-                "id": .string(cell.id),
-                "glyph": .string(cell.glyph),
-                "title": .string(cell.title),
-                "subtitle": .string(cell.subtitle),
-                "status": .string(cell.status)
-            ])
+            SidebarCellItem(summary: summary, now: now).alfredDataItem
         }
         ids[AlfredUIComponentID.sidebarList] = .object([
-            "data": .array(cellItems)
+            "data": .object([
+                "src": .array(cellItems)
+            ])
         ])
 
-        // Send / Steer & Stop button states
-        let sendLabel: String
+        // Send / Steer / Reply button icon & tooltip; Stop button visible only while running
+        let sendSymbol: String
+        let sendTooltip: String
         if snapshot.pendingExtensionUI != nil {
-            sendLabel = "Reply"
+            sendSymbol = "checkmark.circle.fill"
+            sendTooltip = "Send Reply (↩)"
         } else if snapshot.activeRunning {
-            sendLabel = "Steer"
+            sendSymbol = "arrow.turn.right.up"
+            sendTooltip = "Steer Pi (↩) · >> for follow-up"
         } else {
-            sendLabel = "Send"
+            sendSymbol = "arrow.up.circle.fill"
+            sendTooltip = "Send (↩)"
         }
         ids[AlfredUIComponentID.sendButton] = .object([
-            "text": .string(sendLabel)
+            "image": .object([
+                "type": .string("symbol"),
+                "src": .string(sendSymbol)
+            ]),
+            "tooltip": .string(sendTooltip)
         ])
         ids[AlfredUIComponentID.stopButton] = .object([
-            "enabled": .bool(snapshot.activeRunning)
+            "hidden": .bool(!snapshot.activeRunning)
         ])
 
-        // Extension UI prompt bar (empty when idle)
+        // Extension UI prompt bar (completely hidden when idle)
         if let pending = snapshot.pendingExtensionUI {
+            ids[AlfredUIComponentID.extensionPromptBar] = .object([
+                "hidden": .bool(false)
+            ])
             ids[AlfredUIComponentID.extensionPromptLabel] = .object([
                 "text": .string(pending.promptDescription)
             ])
             ids[AlfredUIComponentID.extensionConfirmButton] = .object([
-                "enabled": .bool(pending.request.method == "confirm")
-            ])
-            ids[AlfredUIComponentID.extensionCancelButton] = .object([
-                "enabled": .bool(true)
+                "hidden": .bool(pending.request.method != "confirm")
             ])
         } else {
+            ids[AlfredUIComponentID.extensionPromptBar] = .object([
+                "hidden": .bool(true)
+            ])
             ids[AlfredUIComponentID.extensionPromptLabel] = .object([
                 "text": .string("")
-            ])
-            ids[AlfredUIComponentID.extensionConfirmButton] = .object([
-                "enabled": .bool(false)
-            ])
-            ids[AlfredUIComponentID.extensionCancelButton] = .object([
-                "enabled": .bool(false)
             ])
         }
 
@@ -178,6 +189,7 @@ public enum AlfredUIActionBuilder {
         }
 
         root["update"] = .object([
+            "relayout": .bool(true),
             "ids": .object(ids)
         ])
         return root

@@ -11,7 +11,8 @@ BIN_SRC="$ROOT_DIR/.build/release/alfred-pi"
 BIN_DST="$ROOT_DIR/workflow/ui.alfredui/bin/alfred-pi"
 
 mkdir -p "$(dirname "$BIN_DST")"
-cp -f "$BIN_SRC" "$BIN_DST"
+rm -f "$BIN_DST"
+cp "$BIN_SRC" "$BIN_DST"
 chmod +x "$BIN_DST"
 chmod +x "$ROOT_DIR/workflow/ui.alfredui/scripts/ui.sh" "$ROOT_DIR/workflow/ui.alfredui/scripts/pulse.sh"
 

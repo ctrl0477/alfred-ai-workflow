@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-08
+
+### Fixed
+- Fixed Alfred 6 UI window failing to open by switching `alfred.workflow.userinterface.alfredui` in `workflow/info.plist` to Alfred 6's required `path`, `launchmode`, and `stackview` keys (#1).
+- Aligned `workflow/ui.alfredui/ui.json` and `AlfredUIActionBuilder` with Alfred 6's verified schema: `frameautosave`, `scriptenv: true` on `variablesconfig`, `launched` init trigger, `top`/`bottom`/`left`/`right`/`centre` border regions, native blurred glass two-pane styling with SF Symbols, dynamic `hidden` toggling for the Stop button and Extension UI prompt bar, and `dataview` `data.src` dot-notation updates (#1).
+- Fixed `scripts/build.sh` to remove the previous binary before copying so Apple Silicon code-signature caching never invalidates rebuilt binaries in-place.
+
 ## [0.1.0] - 2026-12-08
 
 ### Added

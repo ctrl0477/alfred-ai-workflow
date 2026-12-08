@@ -54,7 +54,8 @@ An **Alfred 6** workflow built with the native **Alfred UI Toolkit** (`.alfredui
 - **Strict JSONL Framing (`PiJSONLFramer`)**: Pi RPC uses LF (`0x0A`, `\n`) as the *sole* record delimiter. Never use line splitters that split on Unicode `U+2028` / `U+2029`, as those characters can appear inside JSON string payloads.
 - **Alfred's Stripped `PATH` (`PiBinaryResolver`)**: Alfred launches scripts with minimal `PATH` (`/usr/bin:/bin:/usr/sbin:/sbin`). Always resolve `pi` and its Node/Bun runtime across explicit settings, common locations (`~/.local/bin`, `~/.local/share/mise/shims`, `/opt/homebrew/bin`, `~/.nvm`, `~/.bun/bin`), and cached login-shell fallback.
 - **Worker Pool Eviction**: `max_background_sessions` caps idle `pi --mode rpc` subprocesses via LRU eviction. **Never evict a chat whose status is `.running` or `.waitingUI`.**
-- **Alfred UI Border Layout Regions**: Alfred 6 uses British cardinal region names: `north`, `south`, `east`, `west`, `centre`.
+- **Alfred UI Border Layout Regions**: Alfred 6 `border` layouts use `top`, `bottom`, `left`, `right`, and `centre` (British spelling for `centre`), with `constraints.size` for fixed pane widths/heights.
+- **Alfred UI `info.plist` & `dataview` Contract**: `alfred.workflow.userinterface.alfredui` requires `path` (e.g. `ui.alfredui`), `launchmode` (`1` = external window, `0` = inline), and `stackview` (`false`). `dataview` dynamic updates must wrap cell objects under `data.src` using `uid` and dot-notation cell component keys (e.g., `titleLabel.text`), and `variablesconfig` entries must set `"scriptenv": true` to reach script subprocesses.
 
 ## Common Commands
 

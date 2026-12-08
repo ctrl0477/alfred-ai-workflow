@@ -222,9 +222,10 @@ struct AlfredPiCLI {
             )
 
         case "copy-last":
+            let copyTarget = nonEmpty(argText) ?? activeChat
             do {
                 let resp = try client.sendEnsuringDaemon(
-                    IPCRequest(kind: .getLastAssistantText, chatId: activeChat),
+                    IPCRequest(kind: .getLastAssistantText, chatId: copyTarget),
                     executablePath: executablePath,
                     timeoutSeconds: 8.0
                 )
