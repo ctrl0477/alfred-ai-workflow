@@ -6,6 +6,7 @@ Package.resolved
 # Build & packaging outputs
 dist/
 workflow/ui.alfredui/bin/
+workflow/prefs.plist
 *.alfredworkflow
 
 # macOS

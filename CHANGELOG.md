@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-08
+
+### Fixed
+- Wired keyword (`pi`), Hotkey, Universal Action, and External Trigger (`open`) directly to `alfred.workflow.userinterface.alfredui` (removing intermediate `Run Script` delay/failure point) and passing upstream input via `variablesconfig` `initial_prompt: args[0]`.
+- Eliminated sidebar selection feedback loop by tracking `sidebarRevision` separately (`ui_sidebar_rev`) and making `selectChat` a true no-op when the chat is already active with no unread updates.
+- Removed unverified `weight` keys from `ui.json` `font` blocks and added automatic Alfred 6 workflow reload (`reload workflow`) to `scripts/install-dev.sh`.
+
 ## [0.1.1] - 2026-12-08
 
 ### Fixed

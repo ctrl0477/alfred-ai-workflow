@@ -23,4 +23,8 @@ fi
 
 ln -s "$ROOT_DIR/workflow" "$LINK_PATH"
 echo "==> Installed dev symlink: $LINK_PATH -> $ROOT_DIR/workflow"
+
+# Ask Alfred 6 to reload the workflow so info.plist edits take effect immediately
+osascript -e 'tell application id "com.runningwithcrayons.Alfred" to reload workflow "com.ctrl0477.alfred-pi"' 2>/dev/null || true
+
 echo "==> Trigger 'pi' in Alfred 6 to launch the workflow."

@@ -102,6 +102,7 @@ struct AlfredPiCLI {
         let chatId = nonEmpty(chatArg) ?? nonEmpty(env["active_chat_id"])
         let revStr = nonEmpty(revArg) ?? nonEmpty(env["ui_rev"])
         let sinceRev = revStr.flatMap { UInt64($0) }
+        let sinceSidebarRev = nonEmpty(env["ui_sidebar_rev"]).flatMap { UInt64($0) }
         let filter = nonEmpty(filterArg) ?? nonEmpty(env["sidebar_filter"])
 
         let request = IPCRequest(
@@ -109,6 +110,7 @@ struct AlfredPiCLI {
             config: WorkflowConfig.hasAlfredEnvironment(env) ? WorkflowConfig.fromEnvironment(env) : nil,
             chatId: chatId,
             sinceRevision: sinceRev,
+            sinceSidebarRevision: sinceSidebarRev,
             filterQuery: filter
         )
 
@@ -155,7 +157,12 @@ struct AlfredPiCLI {
         switch action {
         case "init":
             focusComposer = true
-            request = IPCRequest(kind: .syncConfig, config: cfg, chatId: activeChat, filterQuery: filter)
+            if let initialPrompt = nonEmpty(argText) {
+                scrollToEnd = true
+                request = IPCRequest(kind: .sendInput, config: cfg, chatId: activeChat, filterQuery: filter, text: initialPrompt)
+            } else {
+                request = IPCRequest(kind: .syncConfig, config: cfg, chatId: activeChat, filterQuery: filter)
+            }
 
         case "send":
             let text = nonEmpty(argText) ?? nonEmpty(env["composer_text"]) ?? ""
@@ -175,8 +182,17 @@ struct AlfredPiCLI {
 
         case "select":
             let target = nonEmpty(argText) ?? nonEmpty(env["selected_chat_id"]) ?? activeChat
+            let sinceRev = nonEmpty(env["ui_rev"]).flatMap { UInt64($0) }
+            let sinceSidebarRev = nonEmpty(env["ui_sidebar_rev"]).flatMap { UInt64($0) }
             scrollToEnd = true
-            request = IPCRequest(kind: .selectChat, config: cfg, chatId: target, filterQuery: filter)
+            request = IPCRequest(
+                kind: .selectChat,
+                config: cfg,
+                chatId: target,
+                sinceRevision: sinceRev,
+                sinceSidebarRevision: sinceSidebarRev,
+                filterQuery: filter
+            )
 
         case "filter":
             let query = nonEmpty(argText) ?? env["sidebar_filter"] ?? ""

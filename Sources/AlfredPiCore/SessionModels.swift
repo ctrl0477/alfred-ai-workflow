@@ -213,6 +213,8 @@ public struct ChatSummary: Codable, Equatable, Sendable {
 /// Complete UI snapshot returned by the daemon over IPC.
 public struct UISnapshot: Codable, Equatable, Sendable {
     public let revision: UInt64
+    public let sidebarRevision: UInt64
+    public let sidebarUnchanged: Bool
     public let unchanged: Bool
     public let activeChatId: String?
     public let activeChatTitle: String
@@ -228,6 +230,8 @@ public struct UISnapshot: Codable, Equatable, Sendable {
 
     public init(
         revision: UInt64,
+        sidebarRevision: UInt64 = 0,
+        sidebarUnchanged: Bool = false,
         unchanged: Bool = false,
         activeChatId: String? = nil,
         activeChatTitle: String = "Pi",
@@ -242,6 +246,8 @@ public struct UISnapshot: Codable, Equatable, Sendable {
         toastMessage: String? = nil
     ) {
         self.revision = revision
+        self.sidebarRevision = sidebarRevision
+        self.sidebarUnchanged = sidebarUnchanged
         self.unchanged = unchanged
         self.activeChatId = activeChatId
         self.activeChatTitle = activeChatTitle

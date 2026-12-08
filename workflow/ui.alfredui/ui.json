@@ -3,6 +3,7 @@
   "iconpath": "../icon.png",
   "log": { "level": "info", "internal": true },
   "variablesconfig": {
+    "initial_prompt": { "src": "args[0]", "scriptenv": true },
     "default_model": { "src": "variable", "scriptenv": true },
     "default_provider": { "src": "variable", "scriptenv": true },
     "default_thinking_level": { "src": "variable", "scriptenv": true },
@@ -16,6 +17,7 @@
     "pi_binary_path": { "src": "variable", "scriptenv": true },
     "extra_pi_args": { "src": "variable", "scriptenv": true },
     "ui_rev": { "default": "0", "scriptenv": true },
+    "ui_sidebar_rev": { "default": "0", "scriptenv": true },
     "active_chat_id": { "default": "", "scriptenv": true },
     "sidebar_filter": { "default": "", "scriptenv": true },
     "pending_ext_id": { "default": "", "scriptenv": true }
@@ -76,7 +78,7 @@
           "action": {
             "type": "script",
             "src": "scripts/ui.sh",
-            "args": [ "init" ]
+            "args": [ "init", "{var:initial_prompt}" ]
           }
         }
       ],
@@ -171,7 +173,8 @@
                 {
                   "id": "sidebarList",
                   "type": "dataview",
-                  "behaviour": { "selection": { "allowempty": false } },
+                  "data": { "src": [] },
+                  "behaviour": { "selection": { "allowempty": true } },
                   "events": [
                     {
                       "triggers": "changed",
@@ -228,7 +231,7 @@
                             {
                               "id": "titleLabel",
                               "type": "label",
-                              "font": { "size": 13, "weight": "medium" }
+                              "font": { "size": 13 }
                             },
                             {
                               "id": "subtitleLabel",
@@ -321,7 +324,7 @@
                       "id": "chatTitle",
                       "type": "label",
                       "text": "Pi",
-                      "font": { "size": 14, "weight": "semibold" }
+                      "font": { "size": 14 }
                     },
                     {
                       "id": "statusLine",

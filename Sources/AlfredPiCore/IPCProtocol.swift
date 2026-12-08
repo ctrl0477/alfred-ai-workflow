@@ -27,6 +27,7 @@ public struct IPCRequest: Codable, Sendable {
     public let config: WorkflowConfig?
     public let chatId: String?
     public let sinceRevision: UInt64?
+    public let sinceSidebarRevision: UInt64?
     public let filterQuery: String?
     public let text: String?
     public let cwd: String?
@@ -40,6 +41,7 @@ public struct IPCRequest: Codable, Sendable {
         config: WorkflowConfig? = nil,
         chatId: String? = nil,
         sinceRevision: UInt64? = nil,
+        sinceSidebarRevision: UInt64? = nil,
         filterQuery: String? = nil,
         text: String? = nil,
         cwd: String? = nil,
@@ -52,6 +54,7 @@ public struct IPCRequest: Codable, Sendable {
         self.config = config
         self.chatId = chatId
         self.sinceRevision = sinceRevision
+        self.sinceSidebarRevision = sinceSidebarRevision
         self.filterQuery = filterQuery
         self.text = text
         self.cwd = cwd

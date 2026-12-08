@@ -76,9 +76,11 @@ public enum AlfredUIActionBuilder {
     ) -> [String: JSONValue] {
         var root: [String: JSONValue] = [:]
 
-        // Persist revision & activeChatId into Alfred UI variables so subsequent pulses are revision-gated.
+        // Persist revision, sidebarRevision & activeChatId into Alfred UI variables
+        // so subsequent pulses are revision-gated and never re-send unchanged dataview rows.
         root["variables"] = .object([
             "ui_rev": .string(String(snapshot.revision)),
+            "ui_sidebar_rev": .string(String(snapshot.sidebarRevision)),
             "active_chat_id": .string(snapshot.activeChatId ?? ""),
             "pending_ext_id": .string(snapshot.pendingExtensionUI?.request.id ?? "")
         ])
@@ -122,15 +124,18 @@ public enum AlfredUIActionBuilder {
             ])
         ])
 
-        // Sidebar chat list (`dataview` expects `{ "data": { "src": [ ... ] } }`)
-        let cellItems: [JSONValue] = snapshot.chats.map { summary in
-            SidebarCellItem(summary: summary, now: now).alfredDataItem
-        }
-        ids[AlfredUIComponentID.sidebarList] = .object([
-            "data": .object([
-                "src": .array(cellItems)
+        // Sidebar chat list (`dataview` expects `{ "data": { "src": [ ... ] } }`).
+        // Only emit when sidebar items actually changed so selection never flickers or triggers feedback loops.
+        if !snapshot.sidebarUnchanged {
+            let cellItems: [JSONValue] = snapshot.chats.map { summary in
+                SidebarCellItem(summary: summary, now: now).alfredDataItem
+            }
+            ids[AlfredUIComponentID.sidebarList] = .object([
+                "data": .object([
+                    "src": .array(cellItems)
+                ])
             ])
-        ])
+        }
 
         // Send / Steer / Reply button icon & tooltip; Stop button visible only while running
         let sendSymbol: String

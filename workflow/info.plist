@@ -12,7 +12,7 @@
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>10000000-0000-4000-8000-000000000004</string>
+				<string>10000000-0000-4000-8000-000000000005</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -38,7 +38,7 @@
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>10000000-0000-4000-8000-000000000004</string>
+				<string>10000000-0000-4000-8000-000000000005</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -47,7 +47,7 @@
 				<false/>
 			</dict>
 		</array>
-		<key>10000000-0000-4000-8000-000000000004</key>
+		<key>10000000-0000-4000-8000-000000000006</key>
 		<array>
 			<dict>
 				<key>destinationuid</key>
@@ -95,29 +95,6 @@
 		<dict>
 			<key>config</key>
 			<dict>
-				<key>concurrently</key>
-				<false/>
-				<key>escaping</key>
-				<integer>102</integer>
-				<key>script</key>
-				<string>./ui.alfredui/bin/alfred-pi ask "$1"</string>
-				<key>scriptargtype</key>
-				<integer>1</integer>
-				<key>scriptfile</key>
-				<string></string>
-				<key>type</key>
-				<integer>0</integer>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.action.script</string>
-			<key>uid</key>
-			<string>10000000-0000-4000-8000-000000000004</string>
-			<key>version</key>
-			<integer>2</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
 				<key>action</key>
 				<integer>0</integer>
 				<key>argument</key>
@@ -149,23 +126,6 @@
 		<dict>
 			<key>config</key>
 			<dict>
-				<key>launchmode</key>
-				<integer>1</integer>
-				<key>path</key>
-				<string>ui.alfredui</string>
-				<key>stackview</key>
-				<false/>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.userinterface.alfredui</string>
-			<key>uid</key>
-			<string>10000000-0000-4000-8000-000000000005</string>
-			<key>version</key>
-			<integer>1</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
 				<key>acceptsfiles</key>
 				<true/>
 				<key>acceptsmulti</key>
@@ -181,6 +141,38 @@
 			<string>alfred.workflow.trigger.universalaction</string>
 			<key>uid</key>
 			<string>10000000-0000-4000-8000-000000000003</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>availableviaurlhandler</key>
+				<false/>
+				<key>triggerid</key>
+				<string>open</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.external</string>
+			<key>uid</key>
+			<string>10000000-0000-4000-8000-000000000006</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>launchmode</key>
+				<integer>1</integer>
+				<key>path</key>
+				<string>ui.alfredui</string>
+				<key>stackview</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.userinterface.alfredui</string>
+			<key>uid</key>
+			<string>10000000-0000-4000-8000-000000000005</string>
 			<key>version</key>
 			<integer>1</integer>
 		</dict>
@@ -209,35 +201,35 @@ Shortcuts inside the window:
 			<key>xpos</key>
 			<real>80</real>
 			<key>ypos</key>
-			<real>80</real>
+			<real>60</real>
 		</dict>
 		<key>10000000-0000-4000-8000-000000000002</key>
 		<dict>
 			<key>xpos</key>
 			<real>80</real>
 			<key>ypos</key>
-			<real>220</real>
+			<real>190</real>
 		</dict>
 		<key>10000000-0000-4000-8000-000000000003</key>
 		<dict>
 			<key>xpos</key>
 			<real>80</real>
 			<key>ypos</key>
-			<real>360</real>
-		</dict>
-		<key>10000000-0000-4000-8000-000000000004</key>
-		<dict>
-			<key>xpos</key>
-			<real>340</real>
-			<key>ypos</key>
-			<real>150</real>
+			<real>320</real>
 		</dict>
 		<key>10000000-0000-4000-8000-000000000005</key>
 		<dict>
 			<key>xpos</key>
-			<real>600</real>
+			<real>360</real>
 			<key>ypos</key>
 			<real>220</real>
+		</dict>
+		<key>10000000-0000-4000-8000-000000000006</key>
+		<dict>
+			<key>xpos</key>
+			<real>80</real>
+			<key>ypos</key>
+			<real>450</real>
 		</dict>
 	</dict>
 	<key>userconfigurationconfig</key>
@@ -535,7 +527,7 @@ Shortcuts inside the window:
 		</dict>
 	</array>
 	<key>version</key>
-	<string>0.1.1</string>
+	<string>0.1.2</string>
 	<key>webaddress</key>
 	<string>https://github.com/ctrl0477/alfred-ai-workflow</string>
 </dict>

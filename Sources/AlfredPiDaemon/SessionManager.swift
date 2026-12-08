@@ -39,6 +39,7 @@ public actor SessionManager {
     private var chats: [String: ChatState] = [:]
     private var activeChatId: String?
     private var revision: UInt64 = 1
+    private var sidebarRevision: UInt64 = 1
     private var toastMessage: String?
     private var toastExpiry: Date?
     private var cachedPiBinary: String?
@@ -100,7 +101,11 @@ public actor SessionManager {
             }
             return IPCResponse(
                 ok: true,
-                snapshot: buildSnapshot(sinceRevision: request.sinceRevision, filterQuery: request.filterQuery)
+                snapshot: buildSnapshot(
+                    sinceRevision: request.sinceRevision,
+                    sinceSidebarRevision: request.sinceSidebarRevision,
+                    filterQuery: request.filterQuery
+                )
             )
 
         case .createChat:
@@ -108,15 +113,32 @@ public actor SessionManager {
             let created = createChatInternal(cwd: cwd)
             return IPCResponse(
                 ok: true,
-                snapshot: buildSnapshot(sinceRevision: nil, filterQuery: request.filterQuery, forceActiveId: created.id)
+                snapshot: buildSnapshot(sinceRevision: nil, sinceSidebarRevision: nil, filterQuery: request.filterQuery, forceActiveId: created.id)
             )
 
         case .selectChat:
             guard let target = request.chatId, chats[target] != nil else {
                 return IPCResponse.failure("Chat not found.")
             }
-            selectChatInternal(target)
-            return IPCResponse(ok: true, snapshot: buildSnapshot(sinceRevision: nil, filterQuery: request.filterQuery))
+            let changed = selectChatInternal(target)
+            if !changed, let sinceRev = request.sinceRevision, sinceRev == revision {
+                return IPCResponse(
+                    ok: true,
+                    snapshot: buildSnapshot(
+                        sinceRevision: sinceRev,
+                        sinceSidebarRevision: request.sinceSidebarRevision,
+                        filterQuery: request.filterQuery
+                    )
+                )
+            }
+            return IPCResponse(
+                ok: true,
+                snapshot: buildSnapshot(
+                    sinceRevision: nil,
+                    sinceSidebarRevision: request.sinceSidebarRevision,
+                    filterQuery: request.filterQuery
+                )
+            )
 
         case .deleteChat:
             let target = request.chatId ?? activeChatId
@@ -769,6 +791,7 @@ public actor SessionManager {
         switch type {
         case "agent_start":
             chats[chatId]?.status = .running
+            bumpSidebarRevision()
             bumpRevision()
 
         case "message_start":
@@ -890,6 +913,7 @@ public actor SessionManager {
                 chats[chatId]?.status = .idle
             }
             markUnreadIfBackground(chatId: chatId)
+            bumpSidebarRevision()
             bumpRevision()
             saveRegistry()
             // Run post-turn stats & context-limit check outside the worker's FIFO stdout reader loop
@@ -1036,17 +1060,28 @@ public actor SessionManager {
         chats[meta.id] = ChatState(metadata: meta, transcriptLoaded: true)
         activeChatId = meta.id
         saveRegistry()
+        bumpSidebarRevision()
         bumpRevision()
         return meta
     }
 
-    private func selectChatInternal(_ chatId: String) {
+    @discardableResult
+    private func selectChatInternal(_ chatId: String) -> Bool {
+        let wasActive = (activeChatId == chatId)
+        let hadUnread = (chats[chatId]?.hasUnread == true)
+        if wasActive && !hadUnread {
+            return false
+        }
         activeChatId = chatId
         chats[chatId]?.hasUnread = false
         chats[chatId]?.lastTouchedAt = Date()
         hydrateTranscriptFromDiskIfNeeded(chatId: chatId)
         saveRegistry()
+        if hadUnread {
+            bumpSidebarRevision()
+        }
         bumpRevision()
+        return true
     }
 
     private func deleteChatInternal(_ chatId: String) async {
@@ -1062,6 +1097,7 @@ public actor SessionManager {
             _ = createChatInternal(cwd: config.resolvedDefaultCwd)
         } else {
             saveRegistry()
+            bumpSidebarRevision()
             bumpRevision()
         }
     }
@@ -1070,6 +1106,7 @@ public actor SessionManager {
         chats[chatId]?.metadata.title = title
         chats[chatId]?.metadata.updatedAt = Date()
         saveRegistry()
+        bumpSidebarRevision()
         bumpRevision()
 
         if let worker = chats[chatId]?.worker, await worker.isRunning {
@@ -1105,15 +1142,24 @@ public actor SessionManager {
         }
     }
 
-    private func buildSnapshot(sinceRevision: UInt64?, filterQuery: String?, forceActiveId: String? = nil) -> UISnapshot {
+    private func buildSnapshot(
+        sinceRevision: UInt64?,
+        sinceSidebarRevision: UInt64? = nil,
+        filterQuery: String?,
+        forceActiveId: String? = nil
+    ) -> UISnapshot {
         let anyRunning = chats.values.contains { $0.status == .running || $0.isCompacting }
         let selectedId = forceActiveId ?? activeChatId
         let activeState = selectedId.flatMap { chats[$0] }
         let activeRunning = (activeState?.status == .running) || (activeState?.isCompacting == true)
+        let hasFilter = !(filterQuery?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true)
+        let sidebarUnchanged = !hasFilter && (sinceSidebarRevision == sidebarRevision)
 
-        if let sinceRevision, sinceRevision == revision, (filterQuery?.isEmpty ?? true) {
+        if let sinceRevision, sinceRevision == revision, !hasFilter {
             return UISnapshot(
                 revision: revision,
+                sidebarRevision: sidebarRevision,
+                sidebarUnchanged: true,
                 unchanged: true,
                 activeChatId: selectedId,
                 anyRunning: anyRunning,
@@ -1170,6 +1216,8 @@ public actor SessionManager {
 
         return UISnapshot(
             revision: revision,
+            sidebarRevision: sidebarRevision,
+            sidebarUnchanged: sidebarUnchanged,
             unchanged: false,
             activeChatId: selectedId,
             activeChatTitle: activeState?.metadata.title ?? "Pi",
@@ -1259,6 +1307,7 @@ public actor SessionManager {
         }
         if added > 0 {
             saveRegistry()
+            bumpSidebarRevision()
             bumpRevision()
         }
         return added
@@ -1451,6 +1500,7 @@ public actor SessionManager {
         guard chats[chatId]?.metadata.title == "New Chat" else { return }
         let title = makeShortTitle(from: firstMessage)
         chats[chatId]?.metadata.title = title
+        bumpSidebarRevision()
         saveRegistry()
     }
 
@@ -1463,8 +1513,9 @@ public actor SessionManager {
     }
 
     private func markUnreadIfBackground(chatId: String) {
-        if chatId != activeChatId {
+        if chatId != activeChatId && chats[chatId]?.hasUnread != true {
             chats[chatId]?.hasUnread = true
+            bumpSidebarRevision()
         }
     }
 
@@ -1476,6 +1527,10 @@ public actor SessionManager {
 
     private func bumpRevision() {
         revision &+= 1
+    }
+
+    private func bumpSidebarRevision() {
+        sidebarRevision &+= 1
     }
 
     private func setToast(_ message: String) {
