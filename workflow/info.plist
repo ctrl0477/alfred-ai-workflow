@@ -18,7 +18,7 @@
 				<key>modifiersubtext</key>
 				<string></string>
 				<key>vitoclose</key>
-				<false/>
+				<true/>
 			</dict>
 		</array>
 		<key>10000000-0000-4000-8000-000000000002</key>
@@ -44,7 +44,7 @@
 				<key>modifiersubtext</key>
 				<string></string>
 				<key>vitoclose</key>
-				<false/>
+				<true/>
 			</dict>
 		</array>
 		<key>10000000-0000-4000-8000-000000000006</key>
@@ -163,7 +163,7 @@
 			<key>config</key>
 			<dict>
 				<key>launchmode</key>
-				<integer>1</integer>
+				<integer>0</integer>
 				<key>path</key>
 				<string>ui.alfredui</string>
 				<key>stackview</key>
@@ -527,7 +527,7 @@ Shortcuts inside the window:
 		</dict>
 	</array>
 	<key>version</key>
-	<string>0.1.2</string>
+	<string>0.1.3</string>
 	<key>webaddress</key>
 	<string>https://github.com/ctrl0477/alfred-ai-workflow</string>
 </dict>

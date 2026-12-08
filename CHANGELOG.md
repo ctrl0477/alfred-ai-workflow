@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-08
+
+### Changed
+- Switched `alfred.workflow.userinterface.alfredui` to floating inline Alfred mode (`launchmode: 0` with `vitoclose: true` on keyword & Universal Action triggers and `movablebybackground: true`) so the UI floats natively inside Alfred's panel instead of spawning a standalone app window tiled by yabai.
+
+### Fixed
+- Avoided removing and recreating an already-valid workflow symlink in `scripts/install-dev.sh` so Alfred 6 never unloads the workflow during dev rebuilds.
+- Removed redundant initial `data.src: []` on `sidebarList` in `ui.json` to match Alfred 6's `dataview` contract cleanly.
+
 ## [0.1.2] - 2026-12-08
 
 ### Fixed

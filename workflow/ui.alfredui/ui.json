@@ -35,9 +35,9 @@
     "titlebarappearstransparent": true,
     "fullsizecontentview": true,
     "blur": true,
+    "movablebybackground": true,
     "toolbar": { "type": "unified" },
-    "frameautosave": true,
-    "size": { "width": 960, "height": 660 },
+    "size": { "width": 900, "height": 620 },
     "root": {
       "type": "view",
       "layout": "border",
@@ -173,7 +173,6 @@
                 {
                   "id": "sidebarList",
                   "type": "dataview",
-                  "data": { "src": [] },
                   "behaviour": { "selection": { "allowempty": true } },
                   "events": [
                     {
