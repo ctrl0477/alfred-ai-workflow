@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Streamlined the minimalist UI in `workflow/ui.alfredui/ui.json` by removing the Refresh (`import`), `+` (New Chat), Model, Thinking, and Compact toolbar buttons in favor of their slash commands (`/sessions`, `/new`, `/model`, `/thinking`, `/compact`) and root-level keyboard shortcuts (`⌘N`, `⌘⇧M`, `⌘⇧T`).
+
 ## [0.1.3] - 2026-12-08
 
 ### Changed

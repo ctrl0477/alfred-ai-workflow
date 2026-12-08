@@ -70,6 +70,30 @@
             "src": "scripts/ui.sh",
             "args": [ "stop" ]
           }
+        },
+        {
+          "shortcut": "⌘N",
+          "action": {
+            "type": "script",
+            "src": "scripts/ui.sh",
+            "args": [ "new" ]
+          }
+        },
+        {
+          "shortcut": "⌘⇧M",
+          "action": {
+            "type": "script",
+            "src": "scripts/ui.sh",
+            "args": [ "cycle-model" ]
+          }
+        },
+        {
+          "shortcut": "⌘⇧T",
+          "action": {
+            "type": "script",
+            "src": "scripts/ui.sh",
+            "args": [ "cycle-thinking" ]
+          }
         }
       ],
       "events": [
@@ -89,63 +113,12 @@
           "layout": "border",
           "components": [
             {
-              "constraints": { "region": "top", "insets": { "top": 2 } },
+              "constraints": { "region": "top", "insets": { "top": 4 } },
               "type": "view",
-              "layout": "border",
+              "layout": "stack",
               "padding": 8,
-              "spacing": 6,
               "components": [
                 {
-                  "constraints": { "region": "right", "position": "right" },
-                  "type": "view",
-                  "layout": "inline",
-                  "spacing": 6,
-                  "components": [
-                    {
-                      "constraints": { "size": 30 },
-                      "id": "syncSessionsButton",
-                      "type": "button",
-                      "image": { "type": "symbol", "src": "arrow.clockwise" },
-                      "font": { "size": 14 },
-                      "bordershape": "circle",
-                      "effect": "glass",
-                      "tooltip": "Import Terminal Pi Sessions",
-                      "events": [
-                        {
-                          "triggers": "actioned",
-                          "action": {
-                            "type": "script",
-                            "src": "scripts/ui.sh",
-                            "args": [ "import" ]
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "constraints": { "size": 30 },
-                      "id": "newChatButton",
-                      "type": "button",
-                      "image": { "type": "symbol", "src": "plus" },
-                      "font": { "size": 15 },
-                      "bordershape": "circle",
-                      "effect": "glass",
-                      "shortcut": "⌘N",
-                      "tooltip": "New Chat (⌘N)",
-                      "events": [
-                        {
-                          "triggers": "actioned",
-                          "action": {
-                            "type": "script",
-                            "src": "scripts/ui.sh",
-                            "args": [ "new" ]
-                          }
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "constraints": { "region": "bottom", "insets": { "top": 6 } },
                   "id": "sidebarFilter",
                   "type": "textfield",
                   "placeholder": "Filter chats…",
@@ -336,84 +309,21 @@
                 },
                 {
                   "constraints": { "region": "right", "position": "right" },
-                  "type": "view",
-                  "layout": "inline",
-                  "spacing": 4,
-                  "components": [
+                  "id": "stopButton",
+                  "type": "button",
+                  "bordered": false,
+                  "hidden": true,
+                  "image": { "type": "symbol", "src": "stop.circle.fill" },
+                  "font": { "size": 15 },
+                  "tooltip": "Stop Generation (⌘.)",
+                  "events": [
                     {
-                      "id": "modelButton",
-                      "type": "button",
-                      "bordered": false,
-                      "image": { "type": "symbol", "src": "cpu" },
-                      "font": { "size": 14 },
-                      "shortcut": "⌘⇧M",
-                      "tooltip": "Cycle Model (⌘⇧M)",
-                      "events": [
-                        {
-                          "triggers": "actioned",
-                          "action": {
-                            "type": "script",
-                            "src": "scripts/ui.sh",
-                            "args": [ "cycle-model" ]
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "id": "thinkingButton",
-                      "type": "button",
-                      "bordered": false,
-                      "image": { "type": "symbol", "src": "brain" },
-                      "font": { "size": 14 },
-                      "shortcut": "⌘⇧T",
-                      "tooltip": "Cycle Reasoning Level (⌘⇧T)",
-                      "events": [
-                        {
-                          "triggers": "actioned",
-                          "action": {
-                            "type": "script",
-                            "src": "scripts/ui.sh",
-                            "args": [ "cycle-thinking" ]
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "id": "compactButton",
-                      "type": "button",
-                      "bordered": false,
-                      "image": { "type": "symbol", "src": "arrow.down.right.and.arrow.up.left" },
-                      "font": { "size": 14 },
-                      "tooltip": "Compact Context (/compact)",
-                      "events": [
-                        {
-                          "triggers": "actioned",
-                          "action": {
-                            "type": "script",
-                            "src": "scripts/ui.sh",
-                            "args": [ "compact" ]
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "id": "stopButton",
-                      "type": "button",
-                      "bordered": false,
-                      "hidden": true,
-                      "image": { "type": "symbol", "src": "stop.circle.fill" },
-                      "font": { "size": 15 },
-                      "tooltip": "Stop Generation (⌘.)",
-                      "events": [
-                        {
-                          "triggers": "actioned",
-                          "action": {
-                            "type": "script",
-                            "src": "scripts/ui.sh",
-                            "args": [ "stop" ]
-                          }
-                        }
-                      ]
+                      "triggers": "actioned",
+                      "action": {
+                        "type": "script",
+                        "src": "scripts/ui.sh",
+                        "args": [ "stop" ]
+                      }
                     }
                   ]
                 }
