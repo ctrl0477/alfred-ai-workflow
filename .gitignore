@@ -1,0 +1,13 @@
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# Build & packaging outputs
+dist/
+workflow/ui.alfredui/bin/
+*.alfredworkflow
+
+# macOS
+.DS_Store
+*.xcuserstate
