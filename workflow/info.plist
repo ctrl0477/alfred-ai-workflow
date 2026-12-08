@@ -1,0 +1,540 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.ctrl0477.alfred-pi</string>
+	<key>category</key>
+	<string>Productivity</string>
+	<key>connections</key>
+	<dict>
+		<key>10000000-0000-4000-8000-000000000001</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>10000000-0000-4000-8000-000000000004</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>10000000-0000-4000-8000-000000000002</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>10000000-0000-4000-8000-000000000005</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>10000000-0000-4000-8000-000000000003</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>10000000-0000-4000-8000-000000000004</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>10000000-0000-4000-8000-000000000004</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>10000000-0000-4000-8000-000000000005</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>ctrl0477</string>
+	<key>description</key>
+	<string>Minimalist persistent two-pane Pi Agent frontend built with the Alfred 6 UI Toolkit</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Alfred AI (Pi Agent)</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>keyword</key>
+				<string>pi</string>
+				<key>subtext</key>
+				<string>Open persistent Pi chat window or send an immediate prompt</string>
+				<key>text</key>
+				<string>Pi Agent</string>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.keyword</string>
+			<key>uid</key>
+			<string>10000000-0000-4000-8000-000000000001</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>action</key>
+				<integer>0</integer>
+				<key>argument</key>
+				<integer>0</integer>
+				<key>focusedappvariable</key>
+				<false/>
+				<key>focusedappvariablename</key>
+				<string></string>
+				<key>hotkey</key>
+				<integer>0</integer>
+				<key>hotmod</key>
+				<integer>0</integer>
+				<key>hotstring</key>
+				<string></string>
+				<key>leftcursor</key>
+				<false/>
+				<key>modsmode</key>
+				<integer>0</integer>
+				<key>relatedAppsMode</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.hotkey</string>
+			<key>uid</key>
+			<string>10000000-0000-4000-8000-000000000002</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>acceptsfiles</key>
+				<true/>
+				<key>acceptsmulti</key>
+				<integer>0</integer>
+				<key>acceptstext</key>
+				<true/>
+				<key>acceptsurls</key>
+				<true/>
+				<key>name</key>
+				<string>Send to Pi Agent</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.universalaction</string>
+			<key>uid</key>
+			<string>10000000-0000-4000-8000-000000000003</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>./ui.alfredui/bin/alfred-pi ask "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>10000000-0000-4000-8000-000000000004</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>external</key>
+				<true/>
+				<key>uifile</key>
+				<string>ui.alfredui</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.userinterface.alfredui</string>
+			<key>uid</key>
+			<string>10000000-0000-4000-8000-000000000005</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>Alfred AI Workflow — Persistent Pi Agent Frontend
+
+Usage:
+- Type `pi` to open the persistent two-pane Pi chat window.
+- Type `pi &lt;prompt&gt;` to send a prompt immediately and open the window.
+- Use Universal Actions ("Send to Pi Agent") on any selected text, URL, or file.
+- Multiple chats continue running in the background even if you close the window.
+- Sessions are stored natively in ~/.pi/agent/sessions and can be resumed in terminal with `pi --resume`.
+
+Shortcuts inside the window:
+- ⌘N: New chat
+- ⌘K / ⌘L: Focus composer
+- ⌘F: Filter sidebar
+- ⌘.: Abort active run
+- ⌘⇧M: Cycle model
+- ⌘⇧T: Cycle thinking level</string>
+	<key>uidata</key>
+	<dict>
+		<key>10000000-0000-4000-8000-000000000001</key>
+		<dict>
+			<key>xpos</key>
+			<real>80</real>
+			<key>ypos</key>
+			<real>80</real>
+		</dict>
+		<key>10000000-0000-4000-8000-000000000002</key>
+		<dict>
+			<key>xpos</key>
+			<real>80</real>
+			<key>ypos</key>
+			<real>220</real>
+		</dict>
+		<key>10000000-0000-4000-8000-000000000003</key>
+		<dict>
+			<key>xpos</key>
+			<real>80</real>
+			<key>ypos</key>
+			<real>360</real>
+		</dict>
+		<key>10000000-0000-4000-8000-000000000004</key>
+		<dict>
+			<key>xpos</key>
+			<real>340</real>
+			<key>ypos</key>
+			<real>150</real>
+		</dict>
+		<key>10000000-0000-4000-8000-000000000005</key>
+		<dict>
+			<key>xpos</key>
+			<real>600</real>
+			<key>ypos</key>
+			<real>220</real>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>e.g. anthropic/claude-sonnet-4-5 (blank = Pi default)</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Optional default model ID or provider/model pattern for new chats. Leave blank to use Pi's configured default model.</string>
+			<key>label</key>
+			<string>Default Model</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>default_model</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>e.g. anthropic, openai, openrouter (optional)</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Optional provider name when Default Model does not include a provider prefix.</string>
+			<key>label</key>
+			<string>Default Provider</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>default_provider</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>default</string>
+				<key>pairs</key>
+				<array>
+					<array>
+						<string>Pi Default</string>
+						<string>default</string>
+					</array>
+					<array>
+						<string>Off</string>
+						<string>off</string>
+					</array>
+					<array>
+						<string>Minimal</string>
+						<string>minimal</string>
+					</array>
+					<array>
+						<string>Low</string>
+						<string>low</string>
+					</array>
+					<array>
+						<string>Medium</string>
+						<string>medium</string>
+					</array>
+					<array>
+						<string>High</string>
+						<string>high</string>
+					</array>
+					<array>
+						<string>Extra High (xhigh)</string>
+						<string>xhigh</string>
+					</array>
+					<array>
+						<string>Max</string>
+						<string>max</string>
+					</array>
+				</array>
+			</dict>
+			<key>description</key>
+			<string>Default reasoning / thinking depth applied to new Pi sessions.</string>
+			<key>label</key>
+			<string>Reasoning Level</string>
+			<key>type</key>
+			<string>popupbutton</string>
+			<key>variable</key>
+			<string>default_thinking_level</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<true/>
+				<key>required</key>
+				<false/>
+				<key>text</key>
+				<string>Enable Pi automatic context compaction</string>
+			</dict>
+			<key>description</key>
+			<string>Synced to every active Pi RPC session via set_auto_compaction.</string>
+			<key>label</key>
+			<string>Auto-Compaction</string>
+			<key>type</key>
+			<string>checkbox</string>
+			<key>variable</key>
+			<string>auto_compaction</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>80</string>
+				<key>placeholder</key>
+				<string>80 (0 to disable)</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Context window usage percentage (10-99) that triggers the Context Limit Action after a turn. Set to 0 to use only Pi's built-in threshold.</string>
+			<key>label</key>
+			<string>Context Limit (%)</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>context_limit_percent</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>compact</string>
+				<key>pairs</key>
+				<array>
+					<array>
+						<string>Auto-Compact Session</string>
+						<string>compact</string>
+					</array>
+					<array>
+						<string>Show Status Warning Only</string>
+						<string>warn</string>
+					</array>
+				</array>
+			</dict>
+			<key>description</key>
+			<string>Action taken when a chat crosses the configured Context Limit (%).</string>
+			<key>label</key>
+			<string>Context Limit Action</string>
+			<key>type</key>
+			<string>popupbutton</string>
+			<key>variable</key>
+			<string>context_limit_action</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>~</string>
+				<key>filtermode</key>
+				<integer>1</integer>
+				<key>placeholder</key>
+				<string>~</string>
+				<key>required</key>
+				<false/>
+			</dict>
+			<key>description</key>
+			<string>Default working directory for new Pi chats (changeable per chat via /cd).</string>
+			<key>label</key>
+			<string>Default Workspace</string>
+			<key>type</key>
+			<string>filepicker</string>
+			<key>variable</key>
+			<string>default_cwd</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>5</string>
+				<key>placeholder</key>
+				<string>5</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Maximum idle background Pi processes kept warm in memory. Actively running chats are never evicted.</string>
+			<key>label</key>
+			<string>Max Background Workers</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>max_background_sessions</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<true/>
+				<key>required</key>
+				<false/>
+				<key>text</key>
+				<string>Show reasoning / thinking blocks in transcript</string>
+			</dict>
+			<key>description</key>
+			<string>Toggle expandable thinking output (can also be toggled live with /thinking show or /thinking hide).</string>
+			<key>label</key>
+			<string>Show Thinking</string>
+			<key>type</key>
+			<string>checkbox</string>
+			<key>variable</key>
+			<string>show_thinking</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>compact</string>
+				<key>pairs</key>
+				<array>
+					<array>
+						<string>Compact (6-line preview)</string>
+						<string>compact</string>
+					</array>
+					<array>
+						<string>Minimal (status line only)</string>
+						<string>minimal</string>
+					</array>
+					<array>
+						<string>Full (up to 60 lines)</string>
+						<string>full</string>
+					</array>
+				</array>
+			</dict>
+			<key>description</key>
+			<string>Controls how much tool execution output is shown inline in the chat transcript.</string>
+			<key>label</key>
+			<string>Tool Output Detail</string>
+			<key>type</key>
+			<string>popupbutton</string>
+			<key>variable</key>
+			<string>show_tool_output</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>Auto-detect (e.g. ~/.local/bin/pi)</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Optional explicit path to the `pi` executable. Leave blank for automatic detection.</string>
+			<key>label</key>
+			<string>Pi Binary Path</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>pi_binary_path</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>e.g. --approve or --tools read,bash</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Optional extra CLI arguments passed to `pi --mode rpc` when launching workers.</string>
+			<key>label</key>
+			<string>Extra Pi Arguments</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>extra_pi_args</string>
+		</dict>
+	</array>
+	<key>version</key>
+	<string>0.1.0</string>
+	<key>webaddress</key>
+	<string>https://github.com/ctrl0477/alfred-ai-workflow</string>
+</dict>
+</plist>

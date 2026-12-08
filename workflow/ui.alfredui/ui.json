@@ -1,0 +1,539 @@
+{
+  "variablesconfig": {
+    "ui_rev": {
+      "default": "0"
+    },
+    "active_chat_id": {
+      "default": ""
+    },
+    "sidebar_filter": {
+      "default": ""
+    },
+    "pending_ext_id": {
+      "default": ""
+    }
+  },
+  "pulse": {
+    "src": "scripts/pulse.sh",
+    "interval": 0.5,
+    "intervalmode": "delay",
+    "now": true
+  },
+  "shortcuts": [
+    {
+      "shortcut": "⌘N",
+      "action": {
+        "type": "script",
+        "src": "scripts/ui.sh",
+        "args": "new"
+      }
+    },
+    {
+      "shortcut": "⌘K",
+      "action": {
+        "type": "json",
+        "src": {
+          "update": {
+            "ids": {
+              "composer": {
+                "focus": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "shortcut": "⌘L",
+      "action": {
+        "type": "json",
+        "src": {
+          "update": {
+            "ids": {
+              "composer": {
+                "focus": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "shortcut": "⌘F",
+      "action": {
+        "type": "json",
+        "src": {
+          "update": {
+            "ids": {
+              "sidebarFilter": {
+                "focus": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "shortcut": "⌘.",
+      "action": {
+        "type": "script",
+        "src": "scripts/ui.sh",
+        "args": "stop"
+      }
+    },
+    {
+      "shortcut": "⌘⇧M",
+      "action": {
+        "type": "script",
+        "src": "scripts/ui.sh",
+        "args": "cycle-model"
+      }
+    },
+    {
+      "shortcut": "⌘⇧T",
+      "action": {
+        "type": "script",
+        "src": "scripts/ui.sh",
+        "args": "cycle-thinking"
+      }
+    }
+  ],
+  "window": {
+    "title": "Pi",
+    "autosave": "com.ctrl0477.alfred-pi.window",
+    "size": {
+      "width": 960,
+      "height": 660
+    },
+    "padding": 10,
+    "root": {
+      "type": "view",
+      "layout": "border",
+      "spacing": 10,
+      "components": [
+        {
+          "constraints": {
+            "region": "west",
+            "width": 236
+          },
+          "type": "view",
+          "layout": "border",
+          "spacing": 8,
+          "components": [
+            {
+              "constraints": {
+                "region": "north"
+              },
+              "type": "view",
+              "layout": "border",
+              "spacing": 6,
+              "components": [
+                {
+                  "constraints": {
+                    "region": "centre"
+                  },
+                  "id": "sidebarFilter",
+                  "type": "textfield",
+                  "placeholder": "Filter chats…",
+                  "textinsets": {
+                    "horizontal": 6
+                  },
+                  "events": [
+                    {
+                      "triggers": "changed",
+                      "action": {
+                        "type": "script",
+                        "variables": {
+                          "sidebar_filter": "{value:sidebarFilter.text}"
+                        },
+                        "src": "scripts/ui.sh",
+                        "args": "filter"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "constraints": {
+                    "region": "east"
+                  },
+                  "id": "newChatButton",
+                  "type": "button",
+                  "text": "+",
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": {
+                        "type": "script",
+                        "src": "scripts/ui.sh",
+                        "args": "new"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "constraints": {
+                "region": "centre"
+              },
+              "id": "sidebarList",
+              "type": "dataview",
+              "cols": 1,
+              "automaticallyadjustscontentinsets": true,
+              "data": [],
+              "cell": {
+                "height": 50,
+                "root": {
+                  "type": "view",
+                  "layout": "border",
+                  "padding": 6,
+                  "spacing": 6,
+                  "components": [
+                    {
+                      "constraints": {
+                        "region": "west",
+                        "width": 16
+                      },
+                      "id": "glyphLabel",
+                      "type": "label",
+                      "text": "{item:glyph}"
+                    },
+                    {
+                      "constraints": {
+                        "region": "centre"
+                      },
+                      "type": "view",
+                      "layout": "inline",
+                      "direction": "vertical",
+                      "spacing": 2,
+                      "components": [
+                        {
+                          "id": "titleLabel",
+                          "type": "label",
+                          "text": "{item:title}"
+                        },
+                        {
+                          "id": "subtitleLabel",
+                          "type": "label",
+                          "text": "{item:subtitle}"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "init": {
+                  "glyphLabel.text": "{item:glyph}",
+                  "titleLabel.text": "{item:title}",
+                  "subtitleLabel.text": "{item:subtitle}"
+                },
+                "selected": {
+                  "border": "theme:accent"
+                }
+              },
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": {
+                    "type": "script",
+                    "variables": {
+                      "selected_chat_id": "{value:sidebarList.selected.id}"
+                    },
+                    "src": "scripts/ui.sh",
+                    "args": "select"
+                  }
+                }
+              ]
+            },
+            {
+              "constraints": {
+                "region": "south"
+              },
+              "type": "view",
+              "layout": "inline",
+              "spacing": 6,
+              "components": [
+                {
+                  "id": "importButton",
+                  "type": "button",
+                  "text": "Sync",
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": {
+                        "type": "script",
+                        "src": "scripts/ui.sh",
+                        "args": "import"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "deleteButton",
+                  "type": "button",
+                  "text": "Delete",
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": {
+                        "type": "script",
+                        "src": "scripts/ui.sh",
+                        "args": "delete"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "constraints": {
+            "region": "centre"
+          },
+          "type": "view",
+          "layout": "border",
+          "spacing": 8,
+          "components": [
+            {
+              "constraints": {
+                "region": "north"
+              },
+              "type": "view",
+              "layout": "border",
+              "spacing": 8,
+              "components": [
+                {
+                  "constraints": {
+                    "region": "centre"
+                  },
+                  "type": "view",
+                  "layout": "inline",
+                  "direction": "vertical",
+                  "spacing": 2,
+                  "components": [
+                    {
+                      "id": "chatTitle",
+                      "type": "label",
+                      "text": "Pi"
+                    },
+                    {
+                      "id": "statusLine",
+                      "type": "label",
+                      "text": "Connecting…"
+                    }
+                  ]
+                },
+                {
+                  "constraints": {
+                    "region": "east"
+                  },
+                  "type": "view",
+                  "layout": "inline",
+                  "spacing": 4,
+                  "components": [
+                    {
+                      "id": "modelButton",
+                      "type": "button",
+                      "text": "Model",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": {
+                            "type": "script",
+                            "src": "scripts/ui.sh",
+                            "args": "cycle-model"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "thinkingButton",
+                      "type": "button",
+                      "text": "Think",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": {
+                            "type": "script",
+                            "src": "scripts/ui.sh",
+                            "args": "cycle-thinking"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "compactButton",
+                      "type": "button",
+                      "text": "Compact",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": {
+                            "type": "script",
+                            "src": "scripts/ui.sh",
+                            "args": "compact"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "stopButton",
+                      "type": "button",
+                      "text": "Stop",
+                      "enabled": false,
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": {
+                            "type": "script",
+                            "src": "scripts/ui.sh",
+                            "args": "stop"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "constraints": {
+                "region": "centre"
+              },
+              "id": "transcript",
+              "type": "markdownarea",
+              "automaticallyadjustscontentinsets": true,
+              "text": "### Pi\n\nConnecting to background daemon…"
+            },
+            {
+              "constraints": {
+                "region": "south"
+              },
+              "type": "view",
+              "layout": "border",
+              "spacing": 6,
+              "components": [
+                {
+                  "constraints": {
+                    "region": "north"
+                  },
+                  "type": "view",
+                  "layout": "border",
+                  "spacing": 6,
+                  "components": [
+                    {
+                      "constraints": {
+                        "region": "centre"
+                      },
+                      "id": "extensionPromptLabel",
+                      "type": "label",
+                      "text": ""
+                    },
+                    {
+                      "constraints": {
+                        "region": "east"
+                      },
+                      "type": "view",
+                      "layout": "inline",
+                      "spacing": 4,
+                      "components": [
+                        {
+                          "id": "extensionConfirmButton",
+                          "type": "button",
+                          "text": "Confirm",
+                          "enabled": false,
+                          "events": [
+                            {
+                              "triggers": "actioned",
+                              "action": {
+                                "type": "script",
+                                "src": "scripts/ui.sh",
+                                "args": "ext-confirm"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "extensionCancelButton",
+                          "type": "button",
+                          "text": "Cancel",
+                          "enabled": false,
+                          "events": [
+                            {
+                              "triggers": "actioned",
+                              "action": {
+                                "type": "script",
+                                "src": "scripts/ui.sh",
+                                "args": "ext-cancel"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "constraints": {
+                    "region": "centre"
+                  },
+                  "type": "view",
+                  "layout": "border",
+                  "spacing": 6,
+                  "components": [
+                    {
+                      "constraints": {
+                        "region": "centre"
+                      },
+                      "id": "composer",
+                      "type": "textfield",
+                      "placeholder": "Message Pi, /command, !bash, >> follow-up, or @image… (⌥↩ newline)",
+                      "textinsets": {
+                        "horizontal": 8,
+                        "vertical": 6
+                      },
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": {
+                            "type": "script",
+                            "variables": {
+                              "composer_text": "{value:composer.text}"
+                            },
+                            "src": "scripts/ui.sh",
+                            "args": "send"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "constraints": {
+                        "region": "east"
+                      },
+                      "id": "sendButton",
+                      "type": "button",
+                      "text": "Send",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": {
+                            "type": "script",
+                            "variables": {
+                              "composer_text": "{value:composer.text}"
+                            },
+                            "src": "scripts/ui.sh",
+                            "args": "send"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
