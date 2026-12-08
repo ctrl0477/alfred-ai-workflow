@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+"$ROOT_DIR/scripts/build.sh"
+
+ALFRED_WORKFLOWS_DIR="${ALFRED_WORKFLOWS_DIR:-$HOME/Library/Application Support/Alfred/Alfred.alfredpreferences/workflows}"
+
+if [[ ! -d "$ALFRED_WORKFLOWS_DIR" ]]; then
+    echo "Error: Alfred workflows directory not found at: $ALFRED_WORKFLOWS_DIR" >&2
+    echo "Set ALFRED_WORKFLOWS_DIR if you sync Alfred preferences to a custom location." >&2
+    exit 1
+fi
+
+LINK_PATH="$ALFRED_WORKFLOWS_DIR/user.workflow.alfred-pi"
+
+if [[ -L "$LINK_PATH" ]]; then
+    rm "$LINK_PATH"
+elif [[ -e "$LINK_PATH" ]]; then
+    echo "Error: Non-symlink already exists at $LINK_PATH; please remove or back it up manually." >&2
+    exit 1
+fi
+
+ln -s "$ROOT_DIR/workflow" "$LINK_PATH"
+echo "==> Installed dev symlink: $LINK_PATH -> $ROOT_DIR/workflow"
+echo "==> Trigger 'pi' in Alfred 6 to launch the workflow."
